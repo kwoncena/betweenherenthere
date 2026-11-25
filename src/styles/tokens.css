@@ -1,0 +1,66 @@
+/*
+ * DESIGN TOKENS — the colour, type and spacing system.
+ * Change a value here and it changes everywhere on the site.
+ */
+
+/* PP Neue Montreal is the intended primary typeface (it's a licensed font).
+   If it's installed on the viewer's computer it is used; otherwise Inter Tight
+   stands in. To self-host it, see docs/CONTENT-TODO.md → Fonts. */
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: local('PP Neue Montreal'), local('PPNeueMontreal-Book');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: local('PP Neue Montreal Medium'), local('PPNeueMontreal-Medium');
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* Colour — never distributed equally; it evolves chapter by chapter. */
+  --void: #050609;
+  --depth: #10214c;
+  --cobalt: #244acc;
+  --light: #87bee8;
+  --silver: #bec9d6;
+  --mist: #eff2f4;
+  --prism: #e0d0ec;
+
+  --ink-on-dark: #e9eef5;
+  --ink-on-dark-dim: rgba(233, 238, 245, 0.62);
+  --ink-on-light: #0c1428;
+  --ink-on-light-dim: rgba(12, 20, 40, 0.62);
+  --hairline-dark: rgba(190, 201, 214, 0.18);
+  --hairline-light: rgba(16, 33, 76, 0.16);
+
+  /* Three voices: the designer, the artist, the researcher. */
+  --font-primary: 'PP Neue Montreal', 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-accent: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-technical: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --display: clamp(44px, 9vw, 140px);
+  --headline: clamp(34px, 5.4vw, 80px);
+  --title: clamp(26px, 3vw, 44px);
+  --body: clamp(16px, 1.15vw, 19px);
+  --small: 14px;
+  --label: 11px;
+
+  /* Grid: 12 columns on desktop, 4 on mobile. */
+  --columns: 12;
+  --gutter: 24px;
+  --margin: clamp(20px, 5vw, 80px);
+  --chapter-space: clamp(64px, 12vw, 200px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slow: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --columns: 4;
+    --gutter: 16px;
+  }
+}
