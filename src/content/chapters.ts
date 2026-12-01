@@ -31,7 +31,7 @@ export const chapters: Chapter[] = [
   { id: 'propagation', number: '02', title: 'Propagation', side: 'A', sideLabel: 'The Experience',
     subtitle: 'Sound, motion & interaction', verb: 'Play', tone: 'depth', track: 'propagation', intensity: 1 },
   { id: 'reflection', number: '03', title: 'Reflection', side: 'A', sideLabel: 'The Experience',
-    subtitle: 'Mirror, perception & presence', verb: 'Observe', tone: 'cobalt', track: 'propagation', intensity: 0.7 },
+    subtitle: 'Mirror, perception & presence', verb: 'Observe', tone: 'cobalt', track: 'reflection', intensity: 0.7 },
   { id: 'refraction', number: '04', title: 'Refraction', side: 'B', sideLabel: 'The Investigation',
     subtitle: 'Concept & visual research', verb: 'Investigate', tone: 'mist', track: 'emergence', intensity: 0.5 },
   { id: 'materialization', number: '05', title: 'Materialization', side: 'B', sideLabel: 'The Investigation',

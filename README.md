@@ -44,11 +44,17 @@ To make the final, optimised version of the site (the `dist/` folder):
 npm run build
 ```
 
-## Publish it (GitHub Pages)
+## Publish it (GitHub Pages): no Node.js needed on your computer
 
-The workflow in `.github/workflows/deploy.yml` builds and publishes the site every time `main` changes.
-One-time setup on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-The site will appear at `https://kwoncena.github.io/betweenherenthere/`.
+GitHub does the Node.js part for you. Every time `main` changes, the workflow in `.github/workflows/deploy.yml` borrows a computer from GitHub, runs `npm ci` + `npm run build`, and publishes the result. (Analogy: you hand the recipe to a kitchen; GitHub cooks and serves it.)
+
+**One-time setup (only the repo owner can do this):**
+1. Go to **github.com/kwoncena/betweenherenthere → Settings → Pages**.
+2. Under *Build and deployment → Source*, choose **GitHub Actions**.
+3. Go to the **Actions** tab → **Deploy to GitHub Pages** → **Run workflow**.
+
+After about a minute the site is live at **https://kwoncena.github.io/betweenherenthere/**.
+If a run shows a red ✗ with "Ensure GitHub Pages has been enabled", step 2 hasn't been done yet.
 
 ---
 

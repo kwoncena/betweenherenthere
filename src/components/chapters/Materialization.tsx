@@ -34,7 +34,10 @@ export function Materialization() {
 
       <div className="wrap grid materialization__intro">
         <h2 className="t-headline">{materialization.title}</h2>
-        <p className="t-body t-dim">{materialization.intro}</p>
+        <div className="materialization__intro-text">
+          <p className="t-body">{materialization.intro}</p>
+          <p className="t-body t-dim">{materialization.introProcess}</p>
+        </div>
       </div>
 
       <div className="wrap materialization__toggle">

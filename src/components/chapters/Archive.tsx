@@ -2,10 +2,11 @@
  * ARCHIVE / CREDITS / ARTIST
  * The complete documentation, the video studies, credits and links.
  */
-import { credits, manifesto, meta } from '../../content/copy';
-import { allPhotos, videos } from '../../content/media';
+import { credits, manifesto, meta, statement } from '../../content/copy';
+import { allPhotos, recordings, videos } from '../../content/media';
 import { ChapterLayout, FigureCaption } from '../ui/ChapterLayout';
 import { ImageArchive } from '../ui/ImageArchive';
+import { SoundArchive } from '../ui/SoundArchive';
 import './chapters.css';
 
 export function Archive() {
@@ -23,6 +24,24 @@ export function Archive() {
         <span className="t-label t-dim">Documentation · Studies · Thesis resources</span>
       </header>
 
+      <section className="wrap grid archive-chapter__statement" aria-labelledby="statement">
+        <div className="archive-chapter__statement-head">
+          <p className="t-label t-dim">Thesis statement</p>
+          <h2 id="statement" className="t-title">{statement.title}</h2>
+          <p className="t-dim">{statement.subtitle}</p>
+          <dl className="archive-chapter__dl">
+            <div><dt className="t-label t-dim">Artist</dt><dd>{meta.artist}</dd></div>
+            <div><dt className="t-label t-dim">Thesis faculty</dt><dd>{statement.faculty}</dd></div>
+            <div><dt className="t-label t-dim">Categories</dt><dd>{statement.categories.join(' · ')}</dd></div>
+          </dl>
+        </div>
+        <div className="archive-chapter__statement-body">
+          {statement.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
+          <p className="t-accent archive-chapter__statement-q">{statement.question}</p>
+          <p>{statement.coda}</p>
+        </div>
+      </section>
+
       <section className="wrap" aria-labelledby="archive-docs">
         <h2 id="archive-docs" className="t-headline archive-chapter__title">Exhibition archive</h2>
         <ImageArchive photos={allPhotos} />
@@ -39,6 +58,11 @@ export function Archive() {
             </figure>
           ))}
         </div>
+      </section>
+
+      <section className="wrap archive-chapter__sounds" aria-labelledby="archive-sound">
+        <h3 id="archive-sound" className="t-label">Sound — recordings by {meta.artist}</h3>
+        <SoundArchive recordings={recordings} />
       </section>
 
       <section className="wrap grid archive-chapter__credits" aria-labelledby="credits">

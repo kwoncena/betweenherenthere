@@ -4,11 +4,11 @@ Things only Cara can fill in or confirm. Search the code for `TODO(cara)` to jum
 
 ## Words (`src/content/copy.ts`)
 
-- [ ] **Official thesis statement.** The Parsons page (https://parsons.edu/dt-2026/between-here-and-there/) couldn't be read while building this, so the intro text (`emergence.intro`, `emergence.description`) is a draft based on the brainstorm document. Paste the real statement in.
-- [ ] **Research question.** Currently *"How much of what we understand is shaped by where we stand?"*. Confirm it's word-for-word.
+- [x] **Official thesis statement.** Added word for word from the Parsons page (`statement` in `copy.ts`), quoted through the chapters and shown in full in the Archive.
+- [x] **Research question.** *"How much of what we understand is shaped by where we stand?"*
 - [ ] **Research questions list** (`refraction.questions`): three drafts; replace with your own.
 - [ ] **Technical pipeline** (`materialization.system`): drafted as Ableton Live → TouchDesigner → LED hologram fan → convex mirror → visitor. Check this is accurate (e.g. how the loops get onto the fan).
-- [ ] **Closing reflection** (`dissolution.closing`).
+- [x] **Closing reflection** (`dissolution.closing`): uses the last paragraph of the statement.
 - [ ] **Credits & thanks** (`credits`): advisors, collaborators, anyone to thank.
 - [ ] **Links** (`meta.portfolioUrl`, `meta.instagramUrl`, `meta.email`). Empty links are hidden automatically.
 - [ ] **References / citations** for the mood board images, if you want them listed.
@@ -22,8 +22,8 @@ Things only Cara can fill in or confirm. Search the code for `TODO(cara)` to jum
 
 ## Audio
 
-- [ ] **Confirm the tracks.** The site uses your `botanica1/2/4.mp3` studies from the *botanica+ableton* folder. Replace with final mixes if you have them (same filenames in `public/media/audio/`, or update `tracks` in `media.ts`).
-- [ ] The folder also has `1006 (1).MP3`, `sample1.m4a`, `sampel2.m4a` and several hymn recordings ("… copy.m4a"). These were **left out on purpose**: I couldn't tell whether they're your own recordings, and cover songs need rights to publish online. Add them only if they're yours to share.
+- [x] **All 12 recordings are in.** Chapters play `botanica I / II / IV` and `1006` (Reflection); every recording is in the Archive's sound list (`recordings` in `media.ts`).
+- [ ] `sample1.m4a` and `sampel2.m4a` were the exact same size as *Alpha & Omega* and *My Life Is In Your Hands*, so they're titled that way. Rename in `media.ts` if that's wrong.
 
 ## Fonts
 
@@ -32,5 +32,5 @@ Things only Cara can fill in or confirm. Search the code for `TODO(cara)` to jum
 ## Before launch
 
 - [ ] Test on your phone (iOS Safari + Chrome) with sound on.
-- [ ] Turn on GitHub Pages: **Settings → Pages → Source: GitHub Actions**.
+- [ ] **Turn on GitHub Pages (required, one time):** Settings → Pages → Source: **GitHub Actions**. Then Actions → "Deploy to GitHub Pages" → Run workflow.
 - [ ] Replace the share image (`og:image` in `index.html`) if you want a different one.
