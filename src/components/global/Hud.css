@@ -1,0 +1,107 @@
+/* The interface stays quiet so the artwork feels uninterrupted.
+   mix-blend-mode: difference keeps it readable on both dark and light chapters. */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  color: #e9eef5;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 1.2s ease 0.3s;
+}
+.hud--visible {
+  opacity: 1;
+}
+.hud > * {
+  pointer-events: auto;
+  position: absolute;
+}
+
+.hud__wordmark {
+  top: 24px;
+  left: var(--margin);
+  letter-spacing: 0.22em;
+  padding: 6px 0;
+}
+.hud__index {
+  top: 24px;
+  right: var(--margin);
+  padding: 6px 0;
+  border-bottom: 1px solid currentColor;
+}
+
+.hud__record {
+  bottom: 22px;
+  left: var(--margin);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.hud__disc-wrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.hud__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.hud__ring circle {
+  fill: none;
+  stroke-width: 1;
+}
+.hud__ring-bg { stroke: rgba(233, 238, 245, 0.2); }
+.hud__ring-fg {
+  stroke: currentColor;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.hud__disc {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, currentColor 0 2px, transparent 2.5px),
+    repeating-radial-gradient(circle, rgba(233, 238, 245, 0.25) 0 0.6px, transparent 0.6px 2.4px),
+    conic-gradient(from 0deg, rgba(233, 238, 245, 0.55) 0 30deg, transparent 30deg 180deg, rgba(233, 238, 245, 0.55) 180deg 210deg, transparent 210deg);
+  will-change: transform;
+}
+.hud__track {
+  display: grid;
+  gap: 2px;
+}
+.hud__side {
+  opacity: 0.55;
+}
+
+.hud__sound {
+  bottom: 22px;
+  right: var(--margin);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.hud__bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+.hud__bars span {
+  width: 2px;
+  height: 18px;
+  background: currentColor;
+  transform-origin: center;
+  transform: scaleY(0.12);
+}
+
+@media (max-width: 760px) {
+  .hud__track .t-label:first-child { white-space: nowrap; }
+  .hud__side { display: none; }
+  .hud__sound .t-label { display: none; }
+}

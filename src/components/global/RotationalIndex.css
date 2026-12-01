@@ -1,0 +1,193 @@
+.rindex {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 6, 9, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink-on-dark);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 24px var(--margin) 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  overflow-y: auto;
+}
+.rindex--open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+
+.rindex__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink-on-dark-dim);
+}
+.rindex__close {
+  color: var(--ink-on-dark);
+  border-bottom: 1px solid currentColor;
+  padding: 6px 0;
+}
+
+.rindex__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding-block: 32px;
+}
+
+.rindex__disc-area {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+.rindex__needle {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 11px solid var(--mist);
+  margin-bottom: -18px;
+  position: relative;
+  z-index: 1;
+}
+.rindex__disc {
+  width: min(48vh, 100%, 520px);
+  aspect-ratio: 1;
+  transition: transform 1.1s var(--ease-out);
+}
+.rindex__seg path {
+  fill: rgba(16, 33, 76, 0.55);
+  stroke: rgba(190, 201, 214, 0.25);
+  stroke-width: 0.4;
+  transition: fill 0.4s ease;
+  cursor: pointer;
+}
+.rindex__seg.side-B path { fill: rgba(36, 74, 204, 0.18); }
+.rindex__seg.is-shown path { fill: rgba(135, 190, 232, 0.55); }
+.rindex__seg text {
+  font-family: var(--font-technical);
+  font-size: 7px;
+  fill: var(--ink-on-dark);
+  pointer-events: none;
+}
+.rindex__groove {
+  fill: none;
+  stroke: rgba(5, 6, 9, 0.35);
+  stroke-width: 0.35;
+  pointer-events: none;
+}
+.rindex__label { fill: var(--mist); }
+.rindex__label-text {
+  font-family: var(--font-technical);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  fill: var(--depth);
+}
+
+.rindex__now {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  text-align: center;
+}
+.rindex__now-title {
+  font-size: var(--title);
+  letter-spacing: -0.02em;
+}
+.rindex__now-sub { color: var(--ink-on-dark-dim); }
+
+.rindex__list {
+  display: grid;
+  gap: 28px;
+}
+.rindex__side ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rindex__side-label {
+  color: var(--ink-on-dark-dim);
+  margin: 0 0 8px;
+}
+.rindex__item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.2em 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline-dark);
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition: color 0.3s ease, padding 0.4s var(--ease-out);
+}
+.rindex__item:hover,
+.rindex__item:focus-visible {
+  color: var(--light);
+  padding-left: 8px;
+}
+.rindex__item.is-active { color: var(--light); }
+.rindex__verb { color: var(--ink-on-dark-dim); }
+.rindex__archive { grid-template-columns: 3.2em 1fr; }
+
+.rindex__settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+}
+.rindex__settings .rindex__side-label {
+  width: 100%;
+  margin: 0;
+}
+.rindex__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.rindex__switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.rindex__switch-ui {
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 201, 214, 0.4);
+  position: relative;
+  transition: background 0.3s ease;
+}
+.rindex__switch-ui::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--silver);
+  transition: transform 0.3s var(--ease-out);
+}
+.rindex__switch input:checked + .rindex__switch-ui { background: var(--cobalt); border-color: var(--cobalt); }
+.rindex__switch input:checked + .rindex__switch-ui::after { transform: translateX(16px); background: #fff; }
+.rindex__switch input:focus-visible + .rindex__switch-ui { outline: 1px solid var(--light); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .rindex__body {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .rindex__disc { width: min(62vw, 300px); }
+}

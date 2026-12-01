@@ -1,0 +1,124 @@
+.turntable {
+  display: grid;
+  gap: clamp(20px, 3vh, 36px);
+  justify-items: center;
+  width: 100%;
+}
+
+.turntable__disc {
+  --angle: 0deg;
+  --energy: 0;
+  --level: 0;
+  --size: min(58vh, 78vw, 560px);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+}
+
+.turntable__needle {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  margin-left: -7px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 12px solid var(--mist);
+}
+
+.turntable__platter {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #02030a;
+  transform: rotate(var(--angle)) scale(calc(1 + var(--level) * 0.04));
+  box-shadow:
+    0 0 calc(60px + var(--level) * 120px) rgba(36, 74, 204, calc(0.35 + var(--level) * 0.5)),
+    0 0 0 1px rgba(190, 201, 214, 0.18);
+  will-change: transform;
+}
+
+.turntable__media {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  /* Fragmentation: as energy rises the image separates into four rotating segments. */
+  -webkit-mask: repeating-conic-gradient(from 0deg, #000 0 calc(90deg - var(--energy) * 34deg), transparent calc(90deg - var(--energy) * 34deg) 90deg);
+  mask: repeating-conic-gradient(from 0deg, #000 0 calc(90deg - var(--energy) * 34deg), transparent calc(90deg - var(--energy) * 34deg) 90deg);
+  filter: blur(calc(var(--energy) * 5px)) saturate(calc(1 + var(--energy) * 0.8)) brightness(calc(1 + var(--level) * 0.6));
+}
+
+.turntable__blades {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: calc(0.25 + var(--energy) * 0.6);
+  background: conic-gradient(
+    from 0deg,
+    rgba(224, 208, 236, 0.5) 0deg 10deg, transparent 22deg 90deg,
+    rgba(135, 190, 232, 0.55) 90deg 100deg, transparent 112deg 180deg,
+    rgba(224, 208, 236, 0.5) 180deg 190deg, transparent 202deg 270deg,
+    rgba(135, 190, 232, 0.55) 270deg 280deg, transparent 292deg 360deg
+  );
+}
+
+.turntable__grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(0, 0, 0, 0.32) 0 1px, transparent 1px 4px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.turntable__label {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: rgba(239, 242, 244, 0.94);
+  color: var(--depth);
+}
+.turntable__label svg {
+  width: 100%;
+  height: 100%;
+}
+.turntable__label text {
+  font-family: var(--font-technical);
+  font-size: 6.2px;
+  letter-spacing: 1.2px;
+  fill: var(--depth);
+}
+.turntable__label circle { fill: var(--void); }
+
+.turntable__deck {
+  width: min(100%, 760px);
+  display: grid;
+  gap: 10px;
+}
+.turntable__track,
+.turntable__dir {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.turntable__dir span:first-child,
+.turntable__dir span:last-child {
+  color: var(--ink-dim);
+  transition: color 0.2s;
+}
+.turntable__dir span.is-on {
+  color: var(--light);
+}
+.turntable__wave {
+  width: 100%;
+  height: 48px;
+}
+
+@media (max-width: 760px) {
+  .turntable__dir .t-dim { display: none; }
+}

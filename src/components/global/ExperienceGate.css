@@ -1,0 +1,182 @@
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--void);
+  color: var(--ink-on-dark);
+  display: grid;
+  place-items: center;
+  padding: var(--margin);
+  transition: opacity 1.1s var(--ease-slow) 1.5s, visibility 0s linear 2.6s;
+}
+
+.gate__corner {
+  position: absolute;
+  color: var(--ink-on-dark-dim);
+  transition: opacity 0.6s ease;
+}
+.gate__corner--tl { top: 28px; left: var(--margin); }
+.gate__corner--tr { top: 28px; right: var(--margin); }
+.gate__corner--bl { bottom: 28px; left: var(--margin); }
+.gate__corner--br { bottom: 28px; right: var(--margin); }
+
+/* The point of light, slightly above centre. */
+.gate__light {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.gate__point {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #f4f8ff;
+  box-shadow: 0 0 18px 6px rgba(135, 190, 232, 0.75), 0 0 80px 30px rgba(36, 74, 204, 0.35);
+  animation: gate-breathe 4.5s ease-in-out infinite;
+}
+
+@keyframes gate-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+/* The four LED blades, hidden until activation. */
+.gate__blades {
+  position: absolute;
+  width: min(70vmin, 620px);
+  height: min(70vmin, 620px);
+  left: calc(min(70vmin, 620px) / -2);
+  top: calc(min(70vmin, 620px) / -2);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.02, 0.002);
+  background:
+    radial-gradient(circle, rgba(239, 242, 244, 0.95) 0 3%, transparent 30%),
+    conic-gradient(
+      from 0deg,
+      rgba(135, 190, 232, 0.9) 0deg 6deg,
+      transparent 14deg 84deg,
+      rgba(135, 190, 232, 0.9) 90deg 96deg,
+      transparent 104deg 174deg,
+      rgba(135, 190, 232, 0.9) 180deg 186deg,
+      transparent 194deg 264deg,
+      rgba(135, 190, 232, 0.9) 270deg 276deg,
+      transparent 284deg 360deg
+    );
+  -webkit-mask: radial-gradient(circle, #000 60%, transparent 71%);
+  mask: radial-gradient(circle, #000 60%, transparent 71%);
+  filter: blur(0.5px) drop-shadow(0 0 24px rgba(36, 74, 204, 0.8));
+}
+
+.gate__center {
+  position: relative;
+  margin-top: 22vh;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  transition: opacity 0.6s ease, transform 0.8s var(--ease-out);
+}
+
+.gate__title {
+  font-size: clamp(30px, 4.4vw, 60px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0;
+}
+
+.gate__medium {
+  color: var(--ink-on-dark-dim);
+  margin: 0;
+}
+
+.gate__prompt {
+  font-size: clamp(18px, 1.7vw, 24px);
+  color: var(--light);
+  margin: 10px 0 8px;
+  max-width: 28ch;
+}
+
+.gate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gate__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 1px solid rgba(190, 201, 214, 0.28);
+  border-radius: 999px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.gate__btn:hover {
+  border-color: var(--light);
+  color: #fff;
+}
+.gate__btn--primary {
+  background: rgba(36, 74, 204, 0.22);
+  border-color: rgba(135, 190, 232, 0.6);
+}
+.gate__btn--primary:hover {
+  background: rgba(36, 74, 204, 0.45);
+}
+.gate__btn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 10px var(--light);
+}
+
+.gate__hint {
+  color: rgba(233, 238, 245, 0.4);
+  margin: 4px 0 0;
+}
+
+/* ── Activation: point → line → rotation → image ──────────── */
+
+.gate--activating .gate__center,
+.gate--activating .gate__corner {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+.gate--activating .gate__point {
+  animation: gate-line 0.7s var(--ease-out) forwards;
+}
+.gate--activating .gate__blades {
+  animation: gate-spin 2.4s var(--ease-slow) 0.45s forwards;
+}
+.gate--activating {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes gate-line {
+  0% { transform: scale(1, 1); }
+  60% { transform: scale(18, 0.4); opacity: 1; }
+  100% { transform: scale(30, 0.2); opacity: 0; }
+}
+
+@keyframes gate-spin {
+  0% { opacity: 0; transform: scale(0.25, 0.01) rotate(0deg); }
+  20% { opacity: 1; transform: scale(0.6, 0.6) rotate(90deg); }
+  100% { opacity: 0; transform: scale(1.4) rotate(900deg); }
+}
+
+@media (max-width: 760px) {
+  .gate__light { top: 30%; }
+  .gate__center { margin-top: 24vh; }
+}
