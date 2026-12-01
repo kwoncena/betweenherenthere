@@ -257,13 +257,6 @@
   margin: 0;
 }
 .refraction__star .radial-reveal { aspect-ratio: 1; }
-.refraction__board {
-  margin: var(--chapter-space) 0 0;
-}
-.refraction__board img {
-  width: 100%;
-  border: 1px solid var(--hairline);
-}
 
 /* ═════ 05 MATERIALIZATION ═══════════════════════════════ */
 

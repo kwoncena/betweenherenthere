@@ -48,13 +48,6 @@ export function Refraction() {
         </figure>
       </div>
 
-      <figure className="wrap refraction__board">
-        <img src={research.directionBoard} loading="lazy"
-          alt="Project direction board: keywords (projection, mirror, motion, light, reflection; iridescent, watery, celestial, crystalline), a colour strip from navy to iridescent silver, installation and reflection photos, visual language studies, and notes on interaction and audio." />
-        <FigureCaption fig="Fig. 003" title={refraction.directionTitle} meta="Iridescent Projection Mood Board.png">
-          {refraction.directionBody}
-        </FigureCaption>
-      </figure>
     </ChapterLayout>
   );
 }

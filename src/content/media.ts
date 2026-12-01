@@ -179,7 +179,6 @@ export const videos = {
 
 export const research = {
   collage: media('research/moodboard-collage.jpg'),
-  directionBoard: media('research/project-direction-board.jpg'),
   tdStar: media('research/td-study-star.jpg'),
   tdLoops: media('research/td-study-loops.jpg'),
 };
