@@ -12,7 +12,7 @@ Which piece of documentation is used where, and why. All files are web-sized cop
 | Segmented disc (lit) | `IMG_4667` | 05 on/off toggle (ON) | Same composition as the OFF photo: fan left, mirror right |
 | Star-shaped imagery | `IMG_4675`–`4679` | 04 Fig. 002, archive | The iridescent fringe → optical research |
 | Source crops for the mirror | `IMG_4697`, `4707`, `4679` | **03 Reflection** WebGL mirror | Visitors can switch the reflected image |
-| Portraits in blue light | `IMG_4698`, `IMG_4699` | **03 Reflection** | Bring the human body into the work |
+| Up close and stepping back | `IMG_4709`, `IMG_4692` | **03 Reflection** | Here and between: how distance changes the view |
 | Convex-mirror self-portrait | `IMG_4726` | 03 Reflection | The mirror holds the room *and* the observer |
 | Fan switched off | `IMG_4722` | **05 Materialization** toggle (OFF) | Ordinary hardware before the illusion |
 | Hardware detail | `IMG_4746`, `IMG_4664` | 05 Phase 02 | LED strip on each blade; image lost in daylight |

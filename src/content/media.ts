@@ -108,12 +108,6 @@ export const photos = {
     'Fragments at the edge of visibility.'),
 
   // ── Observer ─────────────────────────────────────────────────────────
-  portraitGlasses: photo('img_4698', 'IMG_4698.JPG', 'observer',
-    'Close-up of Cara lit in blue, the glow of the image reflected in her glasses, her own reflection just visible in the mirror behind her.',
-    'Here. The observer, lit by the image.'),
-  portraitMirror: photo('img_4699', 'IMG_4699.JPG', 'observer',
-    'Cara in profile beside the convex mirror, which holds a second, smaller version of her looking the other way.',
-    'Between. One body here, its reflection there, in the same moment.'),
   selfInMirror: photo('img_4726', 'IMG_4726.jpeg', 'reflection',
     'A convex mirror reflects the unlit fan and Cara standing in the corner, photographing.',
     'There. The mirror holds the whole room, and the person looking.'),

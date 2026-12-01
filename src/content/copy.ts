@@ -104,7 +104,8 @@ export const reflection = {
   observerLabel: 'You',
   body: [P[2], P[3]],
   poem: '“Here” stays grounded in the viewer’s body and location, but “there” is unstable, reflected, and dependent on perspective.',
-  portraitCaption: 'Here. The observer, lit by the image.',
+  hereCaption: 'Here. Up close, the image fills everything you can see.',
+  betweenCaption: 'Between. Step back, and the image and its reflection share the view.',
 };
 
 export const refraction = {

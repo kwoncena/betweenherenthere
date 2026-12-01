@@ -31,8 +31,8 @@ export function Reflection() {
 
       <div className="wrap grid reflection__people">
         <figure className="reflection__fig reflection__fig--main">
-          <RadialReveal photo={photos.portraitGlasses} sizes="(max-width: 760px) 100vw, 60vw" />
-          <FigureCaption title={photos.portraitGlasses.file} meta={photos.portraitGlasses.caption} />
+          <RadialReveal photo={photos.cobalt} sizes="(max-width: 760px) 100vw, 60vw" />
+          <FigureCaption title={photos.cobalt.file} meta={reflection.hereCaption} />
         </figure>
         <div className="reflection__side">
           <p className="t-accent reflection__poem">{reflection.poem}</p>
@@ -41,8 +41,8 @@ export function Reflection() {
           ))}
         </div>
         <figure className="reflection__fig reflection__fig--b">
-          <RadialReveal photo={photos.portraitMirror} sizes="(max-width: 760px) 100vw, 40vw" />
-          <FigureCaption title={photos.portraitMirror.file} meta={photos.portraitMirror.caption} />
+          <RadialReveal photo={photos.loops} sizes="(max-width: 760px) 100vw, 40vw" />
+          <FigureCaption title={photos.loops.file} meta={reflection.betweenCaption} />
         </figure>
         <figure className="reflection__fig reflection__fig--c">
           <RadialReveal photo={photos.selfInMirror} sizes="(max-width: 760px) 100vw, 34vw" />

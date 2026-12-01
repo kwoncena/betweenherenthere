@@ -9,7 +9,6 @@ const FILTERS: { id: ArchiveCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'image', label: 'Image' },
   { id: 'reflection', label: 'Reflection' },
-  { id: 'observer', label: 'Observer' },
   { id: 'apparatus', label: 'Apparatus' },
   { id: 'process', label: 'Process' },
 ];
@@ -18,7 +17,7 @@ export function ImageArchive({ photos }: { photos: Photo[] }) {
   const [filter, setFilter] = useState<ArchiveCategory | 'all'>('all');
   const [open, setOpen] = useState<number | null>(null);
   const list = [...photos]
-    .filter((p) => filter === 'all' || p.category === filter || (filter === 'reflection' && p.category === 'observer'))
+    .filter((p) => filter === 'all' || p.category === filter)
     .sort((a, b) => a.file.localeCompare(b.file));
 
   useEffect(() => {
