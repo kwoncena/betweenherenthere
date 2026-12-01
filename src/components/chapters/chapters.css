@@ -176,9 +176,13 @@
   padding-top: var(--chapter-space);
   row-gap: clamp(32px, 6vw, 96px);
 }
+.reflection__lead {
+  max-width: 640px;
+  margin: 0 0 8px;
+}
 .reflection__fig { margin: 0; }
 .reflection__fig--main { grid-column: 1 / span 7; }
-.reflection__fig--main .radial-reveal { aspect-ratio: 3 / 2; }
+.reflection__fig--main .radial-reveal { aspect-ratio: 4 / 3; }
 .reflection__side {
   grid-column: 9 / -1;
   align-self: center;
@@ -192,7 +196,7 @@
   color: var(--light);
 }
 .reflection__fig--b { grid-column: 2 / span 5; }
-.reflection__fig--b .radial-reveal { aspect-ratio: 3 / 2; }
+.reflection__fig--b .radial-reveal { aspect-ratio: 4 / 3; }
 .reflection__fig--c { grid-column: 8 / span 4; margin-top: 18%; }
 .reflection__fig--c .radial-reveal { aspect-ratio: 4 / 3; }
 

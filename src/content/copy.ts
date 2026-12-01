@@ -96,11 +96,15 @@ export const propagation = {
 export const reflection = {
   kicker: 'Side A / Track 03 — Reflection',
   title: 'The same image, another perspective.',
-  instruction: 'Move to explore the relationship between image and reflection.',
-  instructionTouch: 'Drag across the image to change your position.',
+  lead: 'In the room, the image on the wall stays where it is. Its reflection belongs to whoever is looking. Below, the cursor stands in for your body: you are the dot on the floor, the wall is at the top.',
+  instruction: 'Move left or right to walk across the room. Move up to step closer to the wall. Only the mirror changes.',
+  instructionTouch: 'Drag to walk across the room. Up is closer to the wall. Only the mirror changes.',
+  hereLabel: 'Here — the image on the wall',
+  thereLabel: 'There — the image in the mirror',
+  observerLabel: 'You',
   body: [P[2], P[3]],
   poem: '“Here” stays grounded in the viewer’s body and location, but “there” is unstable, reflected, and dependent on perspective.',
-  portraitCaption: 'The observer becomes part of the image.',
+  portraitCaption: 'Here. The observer, lit by the image.',
 };
 
 export const refraction = {

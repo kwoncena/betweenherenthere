@@ -138,3 +138,14 @@
   .reflect__pair { gap: 14px; }
   .reflect__observer .t-label { display: none; }
 }
+
+/* A live sentence under the stage: where you are standing, and what the mirror does about it. */
+.reflect__readout {
+  margin: 0 auto;
+  max-width: 760px;
+  text-align: center;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.35;
+  color: var(--light);
+  min-height: 2.7em;
+}

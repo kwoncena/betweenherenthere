@@ -79,7 +79,25 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-export function ReflectionCanvas({ instruction, instructionTouch }: { instruction: string; instructionTouch: string }) {
+/** Plain words for where the visitor is standing and what the mirror is doing about it. */
+function describe(x: number, d: number): string {
+  const side = x < -0.33 ? 'left of centre' : x > 0.33 ? 'right of centre' : 'centred';
+  const depth = d < 0.33 ? 'close to the wall' : d > 0.66 ? 'far back' : 'mid-room';
+  const mirror = Math.abs(x) > 0.33
+    ? 'slides and bends away from you'
+    : d < 0.33 ? 'swells toward the rim' : d > 0.66 ? 'shrinks into the glass' : 'almost settles';
+  return `You are ${side}, ${depth}. Here, the image is unchanged. There, the reflection ${mirror}.`;
+}
+
+type ReflectionCanvasProps = {
+  instruction: string;
+  instructionTouch: string;
+  hereLabel: string;
+  thereLabel: string;
+  observerLabel: string;
+};
+
+export function ReflectionCanvas({ instruction, instructionTouch, hereLabel, thereLabel, observerLabel }: ReflectionCanvasProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [sourceIdx, setSourceIdx] = useState(0);
@@ -91,6 +109,8 @@ export function ReflectionCanvas({ instruction, instructionTouch }: { instructio
   const sourceImg = useRef<HTMLImageElement>(null);
   const lineA = useRef<SVGLineElement>(null);
   const lineB = useRef<SVGLineElement>(null);
+  const readout = useRef<HTMLParagraphElement>(null);
+  const lastReadout = useRef('');
 
   // Set up WebGL once.
   useEffect(() => {
@@ -194,6 +214,13 @@ export function ReflectionCanvas({ instruction, instructionTouch }: { instructio
       lineA.current.setAttribute('x1', String(ox));
       lineB.current.setAttribute('x1', String(ox));
     }
+    // Say it in words too, only when the description actually changes.
+    const words = describe(x, d);
+    if (readout.current && words !== lastReadout.current) {
+      lastReadout.current = words;
+      readout.current.textContent = words;
+    }
+
     // The source barely moves: slight parallax opposite to the observer.
     if (sourceImg.current) sourceImg.current.style.transform = `translateX(${-x * 6}px) scale(${1 + (1 - d) * 0.03})`;
 
@@ -211,19 +238,19 @@ export function ReflectionCanvas({ instruction, instructionTouch }: { instructio
   return (
     <div className="reflect">
       <div ref={wrap} className="reflect__stage" role="img"
-        aria-label="Interactive comparison of the hologram image and its distorted reflection in a convex mirror. Move the pointer to change your position.">
+        aria-label="Interactive comparison of the hologram image on the wall and its distorted reflection in a convex mirror. Move the pointer to change where you stand; only the reflection changes.">
         <div className="reflect__pair">
           <figure className="reflect__item reflect__item--source">
             <div className="reflect__circle">
               <img ref={sourceImg} src={src.src} alt="" />
             </div>
-            <figcaption className="t-label">Source — Here</figcaption>
+            <figcaption className="t-label">{hereLabel}</figcaption>
           </figure>
           <figure className="reflect__item reflect__item--mirror">
             <div className="reflect__circle reflect__circle--mirror">
               {webgl ? <canvas ref={canvas} /> : <img src={src.src} alt="" className="reflect__fallback" />}
             </div>
-            <figcaption className="t-label">Reflection — There</figcaption>
+            <figcaption className="t-label">{thereLabel}</figcaption>
           </figure>
         </div>
         <svg className="reflect__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -232,9 +259,11 @@ export function ReflectionCanvas({ instruction, instructionTouch }: { instructio
         </svg>
         <div ref={observer} className="reflect__observer" aria-hidden="true">
           <span />
-          <span className="t-label">Observer</span>
+          <span className="t-label">{observerLabel}</span>
         </div>
       </div>
+
+      <p ref={readout} className="wrap t-accent reflect__readout">{describe(0, 0.35)}</p>
 
       <div className="reflect__controls wrap">
         <p className="t-label t-dim reflect__hint">

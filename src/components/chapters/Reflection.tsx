@@ -19,12 +19,20 @@ export function Reflection() {
       <TrackHeader chapter={chapter} kicker={reflection.kicker} />
       <h2 className="wrap t-headline t-accent reflection__title">{reflection.title}</h2>
 
-      <ReflectionCanvas instruction={reflection.instruction} instructionTouch={reflection.instructionTouch} />
+      <p className="wrap t-body t-dim reflection__lead">{reflection.lead}</p>
+
+      <ReflectionCanvas
+        instruction={reflection.instruction}
+        instructionTouch={reflection.instructionTouch}
+        hereLabel={reflection.hereLabel}
+        thereLabel={reflection.thereLabel}
+        observerLabel={reflection.observerLabel}
+      />
 
       <div className="wrap grid reflection__people">
         <figure className="reflection__fig reflection__fig--main">
           <RadialReveal photo={photos.portraitGlasses} sizes="(max-width: 760px) 100vw, 60vw" />
-          <FigureCaption title={photos.portraitGlasses.file} meta={reflection.portraitCaption} />
+          <FigureCaption title={photos.portraitGlasses.file} meta={photos.portraitGlasses.caption} />
         </figure>
         <div className="reflection__side">
           <p className="t-accent reflection__poem">{reflection.poem}</p>

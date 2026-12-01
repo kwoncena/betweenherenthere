@@ -109,14 +109,14 @@ export const photos = {
 
   // ── Observer ─────────────────────────────────────────────────────────
   portraitGlasses: photo('img_4698', 'IMG_4698.JPG', 'observer',
-    'Cara, lit in blue, looks toward the light; behind her a convex mirror shows the glowing image and her own reflection holding a camera.',
-    'The observer enters the image.'),
+    'Close-up of Cara lit in blue, the glow of the image reflected in her glasses, her own reflection just visible in the mirror behind her.',
+    'Here. The observer, lit by the image.'),
   portraitMirror: photo('img_4699', 'IMG_4699.JPG', 'observer',
-    'Cara stands in profile beside a convex mirror that reflects the glowing four-part disc and her photographing it.',
-    'Two versions of the same moment, side by side.'),
+    'Cara in profile beside the convex mirror, which holds a second, smaller version of her looking the other way.',
+    'Between. One body here, its reflection there, in the same moment.'),
   selfInMirror: photo('img_4726', 'IMG_4726.jpeg', 'reflection',
     'A convex mirror reflects the unlit fan and Cara standing in the corner, photographing.',
-    'The mirror holds the whole room, and the person looking.'),
+    'There. The mirror holds the whole room, and the person looking.'),
 
   // ── Apparatus ────────────────────────────────────────────────────────
   fanOff: photo('img_4722', 'IMG_4722.jpeg', 'apparatus',
