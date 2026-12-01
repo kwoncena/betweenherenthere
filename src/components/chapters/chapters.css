@@ -38,6 +38,12 @@
   font-size: 1.08em;
   padding-left: 0.6em;
 }
+.emergence__subtitle {
+  max-width: 34em;
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 20px);
+  color: var(--ink-dim);
+}
 .emergence__meta {
   display: flex;
   flex-wrap: wrap;
@@ -210,6 +216,8 @@
 .refraction__lede {
   grid-column: 9 / -1;
   align-self: end;
+  display: grid;
+  gap: 16px;
 }
 .refraction__constellation { margin: 0; }
 .refraction__questions {
@@ -260,7 +268,7 @@
   margin-bottom: clamp(40px, 6vw, 88px);
 }
 .materialization__intro h2 { grid-column: 1 / span 7; }
-.materialization__intro p { grid-column: 9 / -1; align-self: end; }
+.materialization__intro-text { grid-column: 8 / -1; align-self: end; display: grid; gap: 16px; }
 .materialization__toggle {
   max-width: 1200px;
 }
@@ -425,6 +433,71 @@ video.is-circle,
 .archive-chapter {
   border-top: 1px solid var(--hairline);
 }
+.archive-chapter__statement {
+  row-gap: 32px;
+  padding-bottom: var(--chapter-space);
+}
+.archive-chapter__statement-head {
+  grid-column: 1 / span 4;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  position: sticky;
+  top: 80px;
+}
+.archive-chapter__statement-head p { margin: 0; }
+.archive-chapter__statement-body {
+  grid-column: 6 / -1;
+  max-width: 40em;
+}
+.archive-chapter__statement-body p { margin: 0 0 1.1em; }
+.archive-chapter__statement-q {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.15;
+  color: var(--light);
+  margin: 1em 0 !important;
+}
+.archive-chapter__sounds {
+  padding-top: var(--chapter-space);
+}
+.sounds {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  columns: 2 320px;
+  column-gap: 32px;
+}
+.sounds li {
+  break-inside: avoid;
+  border-bottom: 1px solid var(--hairline);
+}
+.sounds button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.6em 2.4em 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 0;
+  text-align: left;
+  transition: color 0.3s;
+}
+.sounds button:hover,
+.sounds li.is-on button { color: var(--light); }
+.sounds__icon { font-size: 10px; }
+.sounds__note { display: none; }
+.sounds__time { grid-column: 4; }
+.sounds__bar {
+  display: block;
+  height: 1px;
+  margin-bottom: -1px;
+  background: var(--hairline);
+}
+.sounds__bar span {
+  display: block;
+  height: 100%;
+  background: var(--light);
+  transform-origin: left;
+}
 .archive-chapter__title {
   margin-bottom: 32px;
 }
@@ -492,14 +565,17 @@ video.is-circle,
   .refraction__qlist,
   .refraction__star,
   .materialization__intro h2,
-  .materialization__intro p,
+  .materialization__intro-text,
   .materialization__tools > div,
   .dissolution__pub-text,
   .dissolution__publication .brochure,
+  .archive-chapter__statement-head,
+  .archive-chapter__statement-body,
   .archive-chapter__credits > div {
     grid-column: 1 / -1;
   }
   .reflection__fig--c { margin-top: 0; }
+  .archive-chapter__statement-head { position: static; }
 
   .propagation__pin { height: auto; }
   .propagation__sticky {

@@ -21,7 +21,10 @@ export function Refraction() {
       <div className="wrap grid refraction__intro">
         <h2 className="t-display refraction__title">{refraction.title}</h2>
         <p className="t-accent refraction__question">{refraction.question}</p>
-        <p className="t-body t-dim refraction__lede">{refraction.intro}</p>
+        <div className="refraction__lede">
+          <p className="t-body">{refraction.statementExcerpt}</p>
+          <p className="t-body t-dim">{refraction.intro}</p>
+        </div>
       </div>
 
       <figure className="wrap refraction__constellation">

@@ -4,7 +4,7 @@
  * Minimal text, cinematic scale, a lot of darkness.
  */
 import { chapters } from '../../content/chapters';
-import { emergence, meta } from '../../content/copy';
+import { emergence, meta, statement } from '../../content/copy';
 import { photos, videos } from '../../content/media';
 import { ChapterLayout, FigureCaption } from '../ui/ChapterLayout';
 import { RadialReveal } from '../ui/RadialReveal';
@@ -25,6 +25,7 @@ export function Emergence() {
             <br />
             <span className="t-accent emergence__title-b">{emergence.titleB}</span>
           </h2>
+          <p className="emergence__subtitle">{statement.subtitle}</p>
           <dl className="emergence__meta">
             <div><dt className="t-label t-dim">Interactive installation</dt><dd>{meta.materials}</dd></div>
             <div><dt className="t-label t-dim">Parsons BFA thesis</dt><dd>{meta.city}, {meta.year}</dd></div>

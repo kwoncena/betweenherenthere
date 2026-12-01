@@ -1,11 +1,32 @@
 /**
  * COPY — all of the words on the website live here.
  *
- * Edit freely. Anything marked `// TODO(cara)` is a draft written from the
- * brainstorm document and should be checked against the official Parsons
- * thesis page: https://parsons.edu/dt-2026/between-here-and-there/
- * (see docs/CONTENT-TODO.md for the full checklist).
+ * Edit freely. Text from the official Parsons thesis page
+ * (https://parsons.edu/dt-2026/between-here-and-there/) is used word for word
+ * and lives in `statement` below; the chapters quote from it.
+ * Anything marked `// TODO(cara)` is still a draft (see docs/CONTENT-TODO.md).
  */
+
+/** The official thesis statement, paragraph by paragraph (Parsons DT 2026). */
+export const statement = {
+  title: 'Between Here and There',
+  subtitle:
+    'An audio-reactive installation exploring the unstable space between self-image, perception, projection, and reflection',
+  paragraphs: [
+    'Using LED, fisheye mirror, soundscape, and spatial reflection, the work places the viewer between two visual systems: one that projects an image outward, and one that returns an image back through distortion.',
+    'Between Here and There is about how a slight shift in position can change what becomes visible.',
+    'In the installation, “here” is the viewer’s physical position in the room, while “there” exists inside the mirror: a reflected version of the space that changes depending on where the viewer stands. The projected form may remain constant, but the reflection never fully settles. As the viewer moves, the relationship between the body, the projection, and the mirror shifts, creating a new image each time.',
+    'The work gives the viewer agency through movement. Nothing has to be touched or controlled directly. Instead, the experience changes through small adjustments: stepping closer, moving to the side, standing still, or looking again. What appears stable from one angle becomes distorted from another. What feels centered in one moment can disappear or bend in the next.',
+    'Rather than presenting a single fixed image, Between Here and There creates a space where perception is always in motion. “Here” stays grounded in the viewer’s body and location, but “there” is unstable, reflected, and dependent on perspective. The installation asks viewers to notice how much of what they see is shaped not only by the object itself, but by where they are standing in relation to it.',
+    'This shift in perspective becomes the central condition of the work. The viewer does not change the object itself. They change the conditions of seeing it. The hologram fan, fisheye mirror, LED light, sound, and audio-reactive visuals work together to create a perceptual environment where the image is never fully singular. It appears directly, returns through reflection, bends through the mirror, and changes again through the viewer’s movement.',
+  ],
+  question: 'How much of what we understand is shaped by where we stand?',
+  coda:
+    'The installation is not built around a fixed answer or a complete image. It is built around a relationship. The hologram appears as a floating form made from speed, light, rotation, and illusion. The mirror reflects that form, but also distorts it. The viewer stands between the two, moving through a space where seeing becomes active. Every position creates a different version of the work.',
+  faculty: 'Richard The, Jesse Harding',
+  categories: ['Art', 'Creative Tech'],
+};
+const P = statement.paragraphs;
 
 export const meta = {
   title: 'Between Here and There',
@@ -14,7 +35,7 @@ export const meta = {
   year: '2026',
   program: 'Parsons School of Design — BFA Design & Technology',
   programShort: 'Parsons / Design & Technology',
-  medium: 'An audiovisual installation',
+  medium: 'An audio-reactive installation',
   materials: 'Light · Sound · Reflection',
   exhibition: 'Parsons Design & Technology Thesis Show',
   exhibitionDates: 'May 15 – 16, 2026',
@@ -49,13 +70,9 @@ export const emergence = {
   kicker: 'Side A / Track 01 — Emergence',
   titleA: 'Between Here',
   titleB: 'and There.',
-  // TODO(cara): replace with the first paragraph of your official thesis statement
-  intro:
-    'A spinning hologram fan draws an image out of light. Across the corner, a convex mirror catches it again, smaller, curved and slightly out of reach. Between the two, the visitor decides what they are looking at.',
-  question: 'How much of what we understand is shaped by where we stand?',
-  // TODO(cara): confirm
-  description:
-    'An installation examining the relationship between self-image, perception, projection and reflection.',
+  intro: P[0],
+  question: statement.question,
+  description: P[1],
   scroll: 'Scroll to move through the experience',
 };
 
@@ -81,19 +98,16 @@ export const reflection = {
   title: 'The same image, another perspective.',
   instruction: 'Move to explore the relationship between image and reflection.',
   instructionTouch: 'Drag across the image to change your position.',
-  // TODO(cara): adjust to your voice
-  body: [
-    'The convex mirror is not a copy machine. It bends the room, shrinks the image and pulls the viewer into the same frame as the artwork. What you see in it depends entirely on where you are standing.',
-    'The hologram exists only while the fan spins and only from the front. The reflection exists only from certain angles. No two visitors see quite the same thing.',
-  ],
-  poem: 'I am here. The image is there. The mirror holds us both.',
+  body: [P[2], P[3]],
+  poem: '“Here” stays grounded in the viewer’s body and location, but “there” is unstable, reflected, and dependent on perspective.',
   portraitCaption: 'The observer becomes part of the image.',
 };
 
 export const refraction = {
   kicker: 'Side B / Track 04 — Refraction',
   title: 'The space in between.',
-  question: 'How much of what we understand is shaped by where we stand?',
+  question: statement.question,
+  statementExcerpt: P[4],
   intro:
     'Before the installation existed, it was a collection of observations: halos around light, ripples in water, liquid metal, rooms made of light. The mood board below is the original research artifact. Each marked area points to something it taught the work.',
   figure: 'Fig. 001 — Visual constellations',
@@ -128,7 +142,8 @@ export const constellation = [
 export const materialization = {
   kicker: 'Side B / Track 05 — Materialization',
   title: 'From immaterial to material.',
-  intro:
+  intro: P[5],
+  introProcess:
     'The illusion depends on very ordinary things: four LED blades, a motor, a cable, a mirror, a strip of masking tape on the wall. The development photographs are left unpolished on purpose. They show how digital experiments met physical constraints.',
   toggleTitle: 'Apparatus / Study 001',
   toggleOff: 'Inactive — four LED blades, a motor and a cable.',
@@ -138,7 +153,7 @@ export const materialization = {
     { n: '01', name: 'Sound', tool: 'Ableton Live', text: 'Original "botanica" sound studies are composed and arranged.' },
     { n: '02', name: 'Image', tool: 'TouchDesigner', text: 'Audio-reactive visuals are generated and rendered as circular loops.' },
     { n: '03', name: 'Apparatus', tool: 'LED hologram fan', text: 'Spinning LED blades redraw the image many times a second. Persistence of vision does the rest.' },
-    { n: '04', name: 'Reflection', tool: 'Convex mirror', text: 'Mounted across the corner, the mirror returns a smaller, curved version of the image.' },
+    { n: '04', name: 'Reflection', tool: 'Fisheye mirror', text: 'Mounted across the corner, the convex fisheye mirror returns a smaller, curved version of the image.' },
     { n: '05', name: 'Observer', tool: 'Visitor', text: 'Position decides which image is visible: the projection, the reflection, or both.' },
   ],
   timeline: [
@@ -149,7 +164,7 @@ export const materialization = {
     { phase: 'Phase 05', title: 'Exhibition', text: 'The installation is shown at the Parsons Design & Technology Thesis Show.' },
   ],
   tools: {
-    installation: ['TouchDesigner', 'Ableton Live', 'LED hologram fan', 'Convex mirror'],
+    installation: ['TouchDesigner', 'Ableton Live', 'LED hologram fan', 'Fisheye mirror', 'Soundscape'],
     website: ['React', 'TypeScript', 'Web Audio API', 'WebGL', 'Canvas'],
   },
 };
@@ -158,9 +173,7 @@ export const dissolution = {
   kicker: 'Side B / Track 06 — End of record',
   title: 'What remains?',
   body: 'A moment for reflection, beyond the physical installation.',
-  // TODO(cara): your closing reflection
-  closing:
-    'The fan stops. The mirror goes dark. What stays is the memory of having stood somewhere specific and seen something no one else saw from quite the same place.',
+  closing: statement.coda,
   publication: 'Explore the publication',
   archive: 'View exhibition archive',
   restart: 'Return to the beginning',
@@ -182,6 +195,7 @@ export const credits = {
   lines: [
     ['Concept, installation, sound & visuals', 'Cara Kwon'],
     ['Website design & development', 'Cara Kwon'],
+    ['Thesis faculty', statement.faculty],
     ['Program', 'Parsons School of Design, BFA Design & Technology'],
   ] as [string, string][],
   thanks: '',
