@@ -22,8 +22,7 @@ Things only Cara can fill in or confirm. Search the code for `TODO(cara)` to jum
 
 ## Audio
 
-- [x] **All 12 recordings are in.** Chapters play `botanica I / II / IV` and `1006` (Reflection); every recording is in the Archive's sound list (`recordings` in `media.ts`).
-- [ ] `sample1.m4a` and `sampel2.m4a` were the exact same size as *Alpha & Omega* and *My Life Is In Your Hands*, so they're titled that way. Rename in `media.ts` if that's wrong.
+- [x] **All 12 recordings are in**, titled Audio 1–12 (`public/media/audio/audio-01.mp3` … `audio-12.mp3`). Chapters play Audio 1–4; every recording is in the Archive's sound list (`recordings` in `media.ts`).
 
 ## Fonts
 

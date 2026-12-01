@@ -114,7 +114,7 @@ betweenherenthere/
 
 ## How the sound works (in one paragraph)
 
-Picture three records on three turntables, one for each group of chapters (`botanica I`, `II`, `IV`). Only the record for the chapter you're in is turned up; moving between chapters slowly crossfades. Your scroll is the DJ's hand: still means normal playback, a fast scroll speeds the record up and makes it darker and stuttery, and scrolling up plays it **backwards**. When you stop, everything eases back. In the last chapter the volume fades out as you reach the end. Browsers only allow sound after a click, which is why the site opens by asking.
+Picture three records on three turntables, one for each group of chapters (Audio 1, 2, 3 and 4). Only the record for the chapter you're in is turned up; moving between chapters slowly crossfades. Your scroll is the DJ's hand: still means normal playback, a fast scroll speeds the record up and makes it darker and stuttery, and scrolling up plays it **backwards**. When you stop, everything eases back. In the last chapter the volume fades out as you reach the end. Browsers only allow sound after a click, which is why the site opens by asking.
 
 ## Accessibility
 

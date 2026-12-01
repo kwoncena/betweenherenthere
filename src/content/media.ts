@@ -191,32 +191,24 @@ export const research = {
 };
 
 /**
- * AUDIO — Cara's "botanica" studies made in Ableton Live.
+ * AUDIO — Cara's sound pieces, numbered Audio 1–12.
  * Each chapter is assigned one track; the AudioEngine crossfades between them.
  */
 export const tracks = {
-  emergence: { src: media('audio/botanica-1.mp3'), title: 'botanica I' },
-  propagation: { src: media('audio/botanica-2.mp3'), title: 'botanica II' },
-  reflection: { src: media('audio/recording-1006.mp3'), title: '1006' },
-  dissolution: { src: media('audio/botanica-4.mp3'), title: 'botanica IV' },
+  emergence: { src: media('audio/audio-01.mp3'), title: 'Audio 1' },
+  propagation: { src: media('audio/audio-02.mp3'), title: 'Audio 2' },
+  reflection: { src: media('audio/audio-04.mp3'), title: 'Audio 4' },
+  dissolution: { src: media('audio/audio-03.mp3'), title: 'Audio 3' },
 };
+export type TrackKey = keyof typeof tracks;
 
 /**
  * RECORDINGS — every sound by Cara, listed in the Archive's sound player.
  * (The chapter soundtrack above uses some of these; this list is for listening.)
+ * To rename one on the site, change its `title`.
  */
-export const recordings = [
-  { src: media('audio/botanica-1.mp3'), title: 'botanica I', note: 'Ableton study' },
-  { src: media('audio/botanica-2.mp3'), title: 'botanica II', note: 'Ableton study' },
-  { src: media('audio/botanica-4.mp3'), title: 'botanica IV', note: 'Ableton study' },
-  { src: media('audio/recording-1006.mp3'), title: '1006', note: 'Recording' },
-  { src: media('audio/alpha-and-omega.mp3'), title: 'Alpha & Omega', note: 'Recording' },
-  { src: media('audio/my-life-is-in-your-hands.mp3'), title: 'My Life Is In Your Hands', note: 'Recording' },
-  { src: media('audio/shout-to-the-lord.mp3'), title: 'Shout to the Lord', note: 'Recording' },
-  { src: media('audio/o-come-all-ye-faithful.mp3'), title: 'O Come All Ye Faithful', note: 'Recording' },
-  { src: media('audio/touch-the-sky.mp3'), title: 'Touch the Sky', note: 'Recording' },
-  { src: media('audio/great-is-thy-faithfulness.mp3'), title: 'Great Is Thy Faithfulness', note: 'Recording' },
-  { src: media('audio/because-he-lives.mp3'), title: 'Because He Lives', note: 'Recording' },
-  { src: media('audio/tis-so-sweet-to-trust-in-jesus.mp3'), title: '’Tis So Sweet to Trust in Jesus', note: 'Recording' },
-];
-export type TrackKey = keyof typeof tracks;
+export const recordings = Array.from({ length: 12 }, (_, i) => ({
+  src: media(`audio/audio-${String(i + 1).padStart(2, '0')}.mp3`),
+  title: `Audio ${i + 1}`,
+  note: '',
+}));
