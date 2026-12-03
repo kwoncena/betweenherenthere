@@ -40,10 +40,12 @@ Which piece of documentation is used where, and why. All files are web-sized cop
 
 ## Sound
 
+Files are numbered `audio-01.mp3` … `audio-12.mp3` and shown as **Audio 1–12**. Originals are in the Drive folder *botanica+ableton*.
+
 | File | Chapters |
 |---|---|
-| `botanica1.mp3` → `botanica-1.mp3` | 01 Emergence, 04 Refraction, 05 Materialization |
-| `botanica2.mp3` → `botanica-2.mp3` | 02 Propagation |
-| `1006 (1).MP3` → `recording-1006.mp3` | 03 Reflection |
-| All 12 recordings (incl. hymn recordings) | Archive → Sound list |
-| `botanica4.mp3` → `botanica-4.mp3` | 06 Dissolution (fades out) |
+| `audio-01.mp3` | 01 Emergence, 04 Refraction, 05 Materialization |
+| `audio-02.mp3` | 02 Propagation |
+| `audio-04.mp3` | 03 Reflection |
+| `audio-03.mp3` | 06 Dissolution (fades out) |
+| `audio-01` – `audio-12` | Archive → Sound list |

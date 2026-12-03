@@ -155,7 +155,7 @@ export const materialization = {
   toggleOn: 'Active — light, movement and optical illusion.',
   // TODO(cara): confirm the technical pipeline and hardware details
   system: [
-    { n: '01', name: 'Sound', tool: 'Ableton Live', text: 'Original "botanica" sound studies are composed and arranged.' },
+    { n: '01', name: 'Sound', tool: 'Ableton Live', text: 'Original sound pieces are composed and arranged.' },
     { n: '02', name: 'Image', tool: 'TouchDesigner', text: 'Audio-reactive visuals are generated and rendered as circular loops.' },
     { n: '03', name: 'Apparatus', tool: 'LED hologram fan', text: 'Spinning LED blades redraw the image many times a second. Persistence of vision does the rest.' },
     { n: '04', name: 'Reflection', tool: 'Fisheye mirror', text: 'Mounted across the corner, the convex fisheye mirror returns a smaller, curved version of the image.' },
